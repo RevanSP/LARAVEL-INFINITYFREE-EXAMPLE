@@ -85,7 +85,7 @@
                 <ol class="list-decimal pl-6 text-white mb-4 space-y-2">
                     <li><code class="bg-[#1C232B] px-1 rounded">git clone
                             https://github.com/RevanSP/LARAVEL-INFINITYFREE-EXAMPLE.git</code></li>
-                    <li><code class="bg-[#1C232B] px-1 rounded">cd LARAVEL-VERCEL-EXAMPLE</code></li>
+                    <li><code class="bg-[#1C232B] px-1 rounded">cd INFINITYFREE-EXAMPLE</code></li>
                     <li><code class="bg-[#1C232B] px-1 rounded">composer install</code></li>
                     <li><code class="bg-[#1C232B] px-1 rounded">cp .env.example .env</code></li>
                     <li><code class="bg-[#1C232B] px-1 rounded">php artisan key:generate</code></li>
@@ -382,19 +382,19 @@ QUEUE_CONNECTION=sync</code></pre>
             <section class="shadow-md rounded-lg p-6 bg-[#15181D]">
                 <h2 class="text-2xl font-semibold mb-4 text-secondary">DATABASE STATUS</h2>
                 @if (isset($status))
-                    @if (str_contains($status, 'successfully'))
-                        <p class="text-green-500">{{ $status }}</p>
-                        <p class="text-blue-500"><strong>MySQL Version:</strong> {{ $version ?? '-' }}</p>
-                        <p class="text-blue-500"><strong>Host:</strong> {{ $host ?? '-' }}</p>
-                        <p class="text-blue-500 mb-4"><strong>Database Name:</strong> {{ $database ?? '-' }}</p>
-                    @else
-                        <p class="text-red-500">{{ $status }}</p>
-                        @if (isset($errorDetails))
-                            <p class="text-red-500 mb-4"><strong>Error Details:</strong> {{ $errorDetails }}</p>
-                        @endif
-                    @endif
+                @if (str_contains($status, 'successfully'))
+                <p class="text-green-500">{{ $status }}</p>
+                <p class="text-blue-500"><strong>MySQL Version:</strong> {{ $version ?? '-' }}</p>
+                <p class="text-blue-500"><strong>Host:</strong> {{ $host ?? '-' }}</p>
+                <p class="text-blue-500 mb-4"><strong>Database Name:</strong> {{ $database ?? '-' }}</p>
                 @else
-                    <p class="mb-4">Checking connection...</p>
+                <p class="text-red-500">{{ $status }}</p>
+                @if (isset($errorDetails))
+                <p class="text-red-500 mb-4"><strong>Error Details:</strong> {{ $errorDetails }}</p>
+                @endif
+                @endif
+                @else
+                <p class="mb-4">Checking connection...</p>
                 @endif
                 <p class="mb-4">
                     The status above is either "Connected successfully!" or "Connection failed!". As mentioned
